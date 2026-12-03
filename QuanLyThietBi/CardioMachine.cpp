@@ -1,4 +1,29 @@
 #include "CardioMachine.h"
+#include <sstream>
+
+namespace {
+
+int readNonNegativeInt(const string& prompt) {
+    while (true) {
+        cout << prompt;
+        string line;
+        if (!getline(cin >> ws, line)) {
+            cin.clear();
+            continue;
+        }
+
+        stringstream ss(line);
+        int value = 0;
+        ss >> value;
+        if (!ss.fail() && ss.eof() && value >= 0) {
+            return value;
+        }
+
+        cout << "Vui long nhap so nguyen >= 0.\n";
+    }
+}
+
+} // namespace
 
 CardioMachine::CardioMachine(const string& id, const string& name,
                              const string& status, const string& date, int hours)
@@ -20,10 +45,7 @@ double CardioMachine::maintenanceCost() const {
 
 void CardioMachine::input() {
     Equipment::input(); // Goi lai ham lop cha (Slide 20 - Ch. 4)
-    int h;
-    cout << "Nhap so gio da hoat dong: ";
-    cin >> h;
-    setUsageHours(h);
+    setUsageHours(readNonNegativeInt("Nhap so gio da hoat dong: "));
 }
 
 void CardioMachine::print() const {

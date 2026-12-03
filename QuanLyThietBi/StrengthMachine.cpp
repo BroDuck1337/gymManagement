@@ -1,4 +1,29 @@
 #include "StrengthMachine.h"
+#include <sstream>
+
+namespace {
+
+double readNonNegativeDouble(const string& prompt) {
+    while (true) {
+        cout << prompt;
+        string line;
+        if (!getline(cin >> ws, line)) {
+            cin.clear();
+            continue;
+        }
+
+        stringstream ss(line);
+        double value = 0.0;
+        ss >> value;
+        if (!ss.fail() && ss.eof() && value >= 0.0) {
+            return value;
+        }
+
+        cout << "Vui long nhap so >= 0.\n";
+    }
+}
+
+} // namespace
 
 StrengthMachine::StrengthMachine(const string& id, const string& name,
                                  const string& status, const string& date, double weight)
@@ -20,10 +45,7 @@ double StrengthMachine::maintenanceCost() const {
 
 void StrengthMachine::input() {
     Equipment::input();
-    double w;
-    cout << "Nhap tai trong toi da (kg): ";
-    cin >> w;
-    setMaxWeight(w);
+    setMaxWeight(readNonNegativeDouble("Nhap tai trong toi da (kg): "));
 }
 
 void StrengthMachine::print() const {

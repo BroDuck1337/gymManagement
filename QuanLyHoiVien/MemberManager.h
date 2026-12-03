@@ -20,6 +20,8 @@ public:
     bool removeMemberById(const std::string& id);
     Member* findMemberById(const std::string& id);
     void listMembers() const;
+    std::vector<Member>& getMembers();
+    const std::vector<Member>& getMembers() const;
 };
 
 #endif

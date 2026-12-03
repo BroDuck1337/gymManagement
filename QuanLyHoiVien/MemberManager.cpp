@@ -71,3 +71,11 @@ void MemberManager::listMembers() const {
         m.display();
     }
 }
+
+std::vector<Member>& MemberManager::getMembers() {
+    return members;
+}
+
+const std::vector<Member>& MemberManager::getMembers() const {
+    return members;
+}

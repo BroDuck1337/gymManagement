@@ -5,6 +5,35 @@
 #include <algorithm>
 #include <map>
 
+namespace {
+
+bool tryParseInt(const string& text, int& value) {
+    stringstream ss(text);
+    ss >> value;
+    return !ss.fail() && ss.eof();
+}
+
+int readIntInRange(const string& prompt, int minValue, int maxValue) {
+    while (true) {
+        cout << prompt;
+        string line;
+        if (!getline(cin >> ws, line)) {
+            cin.clear();
+            continue;
+        }
+
+        int value = 0;
+        if (tryParseInt(line, value) && value >= minValue && value <= maxValue) {
+            return value;
+        }
+
+        cout << "Vui long nhap so trong khoang ["
+             << minValue << ", " << maxValue << "].\n";
+    }
+}
+
+} // namespace
+
 EquipmentManager::EquipmentManager(const string& file) : filename_(file) {
     loadFromFile();
 }
@@ -28,18 +57,14 @@ int EquipmentManager::findIndexById(const string& id) const {
 }
 
 void EquipmentManager::addEquipment() {
-    int type;
-    cout << "\nChon loai thiet bi (1. May Cardio | 2. May Tap Ta): ";
-    cin >> type;
+    int type = readIntInRange(
+        "\nChon loai thiet bi (1. May Cardio | 2. May Tap Ta): ", 1, 2);
 
     Equipment* eq = nullptr;
     if (type == 1) {
         eq = new CardioMachine();
-    } else if (type == 2) {
-        eq = new StrengthMachine();
     } else {
-        cout << "Loai thiet bi khong hop le!\n";
-        return;
+        eq = new StrengthMachine();
     }
 
     eq->input();
@@ -201,7 +226,7 @@ void EquipmentManager::loadFromFile() {
 }
 
 void EquipmentManager::runMenu() {
-    int choice;
+    int choice = 0;
     do {
         cout << "\n=============================================\n";
         cout << "   QUAN LY THIET BI & BAO TRI PHONG GYM      \n";
@@ -215,8 +240,7 @@ void EquipmentManager::runMenu() {
         cout << "7. Thong ke so luong theo tinh trang\n";
         cout << "8. Luu du lieu ra file ngay\n";
         cout << "0. Quay lai Menu chinh\n";
-        cout << "Chon chuc nang: ";
-        cin >> choice;
+        choice = readIntInRange("Chon chuc nang: ", 0, 8);
 
         switch (choice) {
             case 1: addEquipment(); break;
